@@ -181,6 +181,70 @@
       .choices > .choice, .choices.categories > .choice { flex-basis:calc((100% - 9px) / 2); }
       #operators > .choice { flex-basis:calc((100% - 18px) / 3); }
     }
+
+    /* V36 — separazione visiva dei livelli con bande pastello a tutta larghezza.
+       Le bande sono indipendenti dai pulsanti: la griglia e la logica restano invariate. */
+    .panel {
+      background:#ffffff;
+      padding:22px;
+    }
+    .panel > .section {
+      border:1px solid #e2e8f0;
+      border-radius:15px;
+      padding:22px 22px 24px;
+      margin:0 0 20px;
+      position:relative;
+      box-shadow:0 1px 2px rgba(21,39,63,.025);
+    }
+    .panel > .section:not([hidden]) + .section:not([hidden]) {
+      margin-top:20px;
+    }
+    .panel > .section:last-of-type { margin-bottom:0; }
+    /* Una tinta molto tenue per livello: non altera il colore dei tasti. */
+    .panel > .section:nth-of-type(1) { background:#f3f5ff; border-color:#e4e8fa; }
+    .panel > .section:nth-of-type(2) { background:#eef7ff; border-color:#dcecf9; }
+    .panel > .section:nth-of-type(3) { background:#f0faf5; border-color:#dceee5; }
+    .panel > .section:nth-of-type(4) { background:#fff8ed; border-color:#f4e9d7; }
+    .panel > .section:nth-of-type(5) { background:#f9f3ff; border-color:#ecdef8; }
+    .panel > .section:nth-of-type(6) { background:#eff9f8; border-color:#dbefed; }
+    .panel > .section:nth-of-type(7) { background:#fff6f3; border-color:#f3e5df; }
+    .panel > .section:nth-of-type(8) { background:#f2f7fc; border-color:#e0ebf4; }
+    .panel > .section:nth-of-type(9) { background:#f4f8f9; border-color:#e2ebed; }
+    .step {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:13px;
+      color:#41556d;
+      letter-spacing:1px;
+      margin:0 0 19px;
+      line-height:1.45;
+    }
+    .step::after {
+      content:"";
+      height:1px;
+      flex:1;
+      min-width:12px;
+      background:rgba(71,94,124,.18);
+    }
+    .sectionhead { margin-bottom:18px; }
+    .sectionhead .step { margin-bottom:0; flex:1; }
+    .choices { row-gap:14px; column-gap:12px; }
+    .message { background:#fff; border-color:#e1e8f0; }
+    .message p { background:#f8fafc; }
+    .panel > .section .choice { background:#ffffff; }
+    .panel > .section .choice:hover { background:#f6faff; }
+    .panel > .section .choice.active { background:#eaf3ff; }
+    .certificate-fields { margin-top:3px; row-gap:16px; }
+    .panel .intro { padding:26px 8px 16px; }
+    @media(max-width:650px) {
+      .panel { padding:12px; }
+      .panel > .section { padding:17px 13px 19px; margin-bottom:13px; border-radius:13px; }
+      .panel > .section:not([hidden]) + .section:not([hidden]) { margin-top:13px; }
+      .step { font-size:11px; margin-bottom:15px; gap:7px; }
+      .sectionhead { margin-bottom:15px; }
+      .choices { row-gap:10px; column-gap:9px; }
+    }
   </style>
 </head>
 <body>
@@ -613,6 +677,12 @@
         {
           "titolo": "Suggerita altra offerta",
           "testo": "Buongiorno, piacere, sono Daniele del Servizio Clienti Billding.\n\nLa ricontatto in merito alla sua recente richiesta di cambio fornitore con Octopus Energy.\n\nHo effettuato un'analisi più approfondita della sua bolletta e ho individuato un aspetto importante che desidero segnalarle.\n\nIn fase di lettura della documentazione, la nostra piattaforma aveva rilevato un consumo annuo di gas pari a zero, suggerendole di conseguenza l'offerta indicizzata di Octopus.\n\nDalla verifica della bolletta originale, tuttavia, emerge un consumo di gas superiore a quello inizialmente rilevato. L'offerta proposta automaticamente *non risulta quindi la soluzione ottimale* per il suo effettivo profilo di consumo.\n\nConsiderando inoltre gli attuali rincari del mercato energetico, vorrei proporle un'alternativa che ritengo più adatta alle sue esigenze: Eni Plenitude, con prezzo della materia prima gas bloccato a *0,75 €/Smc per 24 mesi*.\n\nPer darle un riferimento, alcune offerte indicizzate possono oggi superare 1 €/metro cubo di gas, più i margini applicati dal fornitore. Avrebbe quindi un vantaggio economico significativo, oltre a rimanere protetto da ulteriori aumenti nei prossimi due anni.\n\nLa procedura prevede semplicemente che mi dia conferma: ha già il profilo attivo in Billding e non è richiesta ulteriore documentazione.\n\nCi tenevo a segnalarle questa opportunità prima di procedere, così da assicurarci che la tariffa sottoscritta fosse effettivamente la più adatta alle sue esigenze.\n\nResto a disposizione per ulteriori chiarimenti e valutare come procedere.\n\nBuona giornata!\n\nDaniele\n_Team Billding_"
+        }
+      ],
+      "ILLUMIA PENALI": [
+        {
+          "titolo": "Illumia penali",
+          "testo": "Buongiorno, molto piacere, sono Daniele del Servizio Clienti Billding.\n\nLa contatto in merito alla sua richiesta di cambio fornitore con ILLUMIA.\n\nDesidero segnalarle che il fornitore, nella finestra temporale di gestione della pratica, ha aggiornato l'offerta introducendo un *onere per recesso anticipato*, motivo per cui ho tenuto in sospeso la richiesta.\n\nDesideravo segnalarglielo, e valutare con lei una *soluzione altrettanto vantaggiosa*, con altro fornitore, che abbia una tariffa equivalente, in modo da garantirle il risparmio preventivato.\n\nResto a disposizione per fornirle i dettagli.\n\nCordiali saluti,\n\nDaniele\n_Team Billding_"
         }
       ]
     },
